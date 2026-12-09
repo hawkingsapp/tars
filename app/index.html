@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scarica Tars</title>
+<meta name="description" content="Tars - Tech Analysis Reporting System. Orario, schede tecniche e PDF per la tua scuola tennis.">
+<!-- Su Safari per iPhone compare anche il banner "Apri / Scarica" di Apple -->
+<meta name="apple-itunes-app" content="app-id=6820477138">
+<!-- Anteprima quando il link viene incollato su WhatsApp, Telegram, ecc. -->
+<meta property="og:title" content="Tars - la tua scuola tennis in pochi click">
+<meta property="og:description" content="Scarica Tars su App Store o Google Play.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E1116">
+<style>
+  :root { --lime:#D8F04A; --bg1:#1A1F2B; --bg2:#0E1116; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(ellipse at top, #1d3a7a 0%, var(--bg2) 60%);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    padding:24px;
+  }
+  .card {
+    width:100%; max-width:380px; text-align:center;
+    background: linear-gradient(var(--bg1), var(--bg2));
+    border:1.5px solid rgba(216,240,74,.45); border-radius:28px;
+    padding:32px 24px 26px; box-shadow:0 0 40px rgba(216,240,74,.15);
+  }
+  .tag { color:var(--lime); font-weight:900; letter-spacing:5px; font-size:13px; }
+  h1 { font-size:22px; margin:10px 0 6px; }
+  p { color:rgba(255,255,255,.7); margin:0 0 22px; line-height:1.45; font-size:15px; }
+  a.btn {
+    display:block; text-decoration:none; font-weight:800; font-size:16px;
+    padding:15px; border-radius:16px; margin-top:12px;
+  }
+  .ios { background:#fff; color:#000; }
+  .android { background:var(--lime); color:#0E1116; }
+  .small { margin-top:18px; font-size:12px; color:rgba(255,255,255,.45); }
+</style>
+<script>
+  // ── Gli unici due dati da cambiare, se un giorno cambiano ──
+  var APP_STORE_ID = "6820477138";      // da apps.apple.com/.../id6820477138
+  var PLAY_PACKAGE = "com.ale.Tars";    // applicationId Android
+
+  // Link senza paese: ognuno finisce nello store della sua nazione.
+  var IOS_URL  = "https://apps.apple.com/app/id" + APP_STORE_ID;
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=" + PLAY_PACKAGE;
+
+  // Chi ha condiviso il link (es. /app?src=instagram) arriva a Google Play
+  // come referrer: lo vedi nelle statistiche di acquisizione della Play Console.
+  (function () {
+    try {
+      var src = new URLSearchParams(location.search).get("src");
+      if (src) {
+        PLAY_URL += "&referrer=" + encodeURIComponent("utm_source=" + src + "&utm_medium=link");
+      }
+    } catch (e) {}
+
+    var ua = navigator.userAgent || "";
+    var isAndroid = /android/i.test(ua);
+    // iPadOS si presenta come "Macintosh": lo riconosco dallo schermo touch.
+    var isIOS = /iPhone|iPad|iPod/i.test(ua) ||
+                (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+
+    if (isIOS) {
+      location.replace(IOS_URL);
+    } else if (isAndroid) {
+      location.replace(PLAY_URL);
+    }
+    // Computer o sistema non riconosciuto: resta la pagina con i due tasti.
+  })();
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("ios").href = IOS_URL;
+    document.getElementById("android").href = PLAY_URL;
+  });
+</script>
+</head>
+<body>
+  <div class="card">
+    <div class="tag">TARS</div>
+    <h1>Scarica Tars</h1>
+    <p>Orario, schede tecniche e PDF per la tua scuola tennis, in pochi click.</p>
+    <a id="ios" class="btn ios" href="https://apps.apple.com/app/id6820477138">Scarica su App Store</a>
+    <a id="android" class="btn android" href="https://play.google.com/store/apps/details?id=com.ale.Tars">Scarica su Google Play</a>
+    <div class="small">Se lo store non si apre da solo, tocca il tasto del tuo telefono.</div>
+  </div>
+</body>
+</html>
